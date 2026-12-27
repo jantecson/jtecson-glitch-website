@@ -73,10 +73,17 @@
       grid-template-columns: 1.5fr 1fr;
       gap: 4rem;
       align-items: start;
-      margin-bottom: 6rem;
+      margin-bottom: 2.5rem;
     }
 
     .about-text h1 { font-family: var(--serif); font-size: clamp(2.5rem, 4vw, 4rem); margin-bottom: 2rem; }
+    .about-text h1:has(+ .jump) { margin-bottom: 0.75rem; }
+    nav.jump { position: static; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.5rem 1.5rem; padding: 0; margin-bottom: 2rem; border: 0; background: none; }
+    .jump a { font-size: 0.95rem; font-weight: 500; color: var(--black); text-decoration: underline; text-decoration-color: #b5b5b5; text-decoration-thickness: 1px; text-underline-offset: 4px; padding: 0.25rem 0; }
+    .jump a::before { content: "\2193"; display: inline-block; margin-right: 0.4em; color: var(--mid); }
+    .jump a:hover, .jump a:focus-visible { text-decoration-color: currentColor; }
+    #skills, #cmu { scroll-margin-top: 57px; }
+
     .about-text p { font-size: 1.1rem; color: var(--mid); margin-bottom: 1.5rem; }
     .about-text b { color: var(--black); font-weight: 600; }
 
@@ -216,6 +223,11 @@
     <section class="about-hero">
       <div class="about-text">
         <h1>About Janelle</h1>
+        <nav class="jump" aria-label="On this page">
+          <a href="#skills">Skills</a>
+          <a href="#cmu">CMU Shenanigans</a>
+          <a href="#press">My class in the news</a>
+        </nav>
         <p>
           Hi! I'm a <b>UI/UX Designer</b> at Capital One. I am part of their Design Development Program (DDP). I finished my first rotation in NP Analytics, and I am now in my second rotation within Capital One's Auto Finance Total Loss team.
           <p>
@@ -242,7 +254,7 @@
       </div>
     </section>
 
-    <section class="skills-section">
+    <section class="skills-section" id="skills">
       <div class="skill-col">
         <h3>Skills</h3>
         <ul class="skill-list">
@@ -277,7 +289,7 @@
       </div>
     </section>
 
-    <section class="timeline-container">
+    <section class="timeline-container" id="cmu">
       <h2 style="font-family: var(--serif); font-size: 2.5rem; margin-bottom: 3rem;">CMU Shenanigans</h2>
       <div class="shenanigans">
       <div class="timeline-grid">
