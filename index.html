@@ -10,14 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Source+Code+Pro&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
 
-  <link rel="canonical" href="https://janelle-tecson.glitch.me/" />
+  <link rel="canonical" href="https://janelletecson.com/" />
   <meta name="description" content="Hi! I'm Janelle, a UI/UX Designer at Capital One :)" />
   <meta name="robots" content="index,follow" />
   <meta property="og:title" content="Janelle Tecson" />
-  <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://janelle-tecson.glitch.me/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://janelletecson.com/" />
   <meta property="og:description" content="Hi! I'm Janelle, a UI/UX Designer at Capital One :)" />
-  <meta property="og:image" content="https://cdn.glitch.com/605e2a51-d45f-4d87-a285-9410ad350515%2Fhello-website-social.png?v=1616712748147" />
+  <meta property="og:image" content="https://janelletecson.com/assets/images/social-preview.jpg" />
 
   <style>
     /* ── Reset ── */
@@ -131,7 +131,7 @@
     .hero {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      min-height: calc(100vh - 57px);
+      min-height: calc(82vh - 57px);
       align-items: center;
       gap: 0;
     }
@@ -173,6 +173,8 @@
       font-size: 0.82rem;
       color: var(--mid);
     }
+
+    .hero-taglines p.hero-intro { font-family: var(--sans, 'DM Sans', sans-serif); font-size: 1.05rem; line-height: 1.6; color: var(--black); max-width: 30rem; margin-bottom: 1rem; }
 
     .hero-actions {
       display: flex;
@@ -230,7 +232,7 @@
 
     /* HERO RIGHT — carousel */
     .hero-right {
-      height: calc(100vh - 57px);
+      height: calc(82vh - 57px);
       overflow: hidden;
       position: relative;
     }
@@ -242,7 +244,7 @@
     .hero-right .carousel-item img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain; object-position: bottom;
       display: block;
     }
 
@@ -484,7 +486,7 @@
       <li><a href="#projects">Work</a></li>
       <li><a href="https://medium.com/@jantecson30" target="_blank">Blog</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="designinstinct.html">Design Instinct</a></li>
+      <li><a href="designinstinct.html">Design Game</a></li>
       <li><a href="assets/images/DDP_ JTecson_Resume.pdf" target="_blank">Resume</a></li>
     </ul>
     <button class="nav-hamburger" onclick="toggleNav()" aria-label="Toggle menu">&#9776;</button>
@@ -494,8 +496,8 @@
     <a href="#projects" onclick="toggleNav()">Work</a>
     <a href="https://medium.com/@jantecson30" target="_blank">Blog</a>
     <a href="about.html">About</a>
-    <a href="designinstinct.html">Design Instinct</a>
-    <a href="assets/images/DDP_JTecson_Resume.pdf" target="_blank">Resume</a>
+    <a href="designinstinct.html">Design Game</a>
+    <a href="assets/images/DDP_ JTecson_Resume.pdf" target="_blank">Resume</a>
   </div>
 
   <!-- ── Hero ── -->
@@ -504,7 +506,7 @@
       <span class="hero-eyebrow">UI/UX Designer &amp; Researcher</span>
       <h1>Janelle Tecson</h1>
       <div class="hero-taglines">
-        <p>UX Designer @ Capital One</p>
+        <p class="hero-intro">UI/UX Designer at Capital One. I've designed tools that help car dealers manage their inventory.</p>
         <p>HCI Alum @ Carnegie Mellon SCS Co 2025</p>
         <p>Mentor @ Curious Cardinals</p>
       </div>
@@ -560,7 +562,7 @@
         <div class="proj-num">01</div>
         <span class="proj-eyebrow">C1 · Product Design</span>
         <h2>Vehicle Merchandising</h2>
-        <p>Helping dealers manage a vehicle's features and description without the clutter, with searchable key features and a description that stays in sync.</p>
+        <p>Helping dealers manage a vehicle's features and description without the clutter, with searchable key features and a description that stays in sync. Piloted with 5 dealerships.</p>
         <span class="proj-cta">View case study</span>
       </div>
     </a>
@@ -602,7 +604,7 @@
         <div class="proj-num">04</div>
         <span class="proj-eyebrow">CMU · HCI Capstone</span>
         <h2>Scotty-U</h2>
-        <p>A gamified onboarding app for CMU freshman starting their university journey created in 14 weeks. We aimed to improve the freshman experience by empowering their confidence to navigate success at CMU and beyond. </p>
+        <p>A gamified onboarding app for CMU freshmen starting their university journey created in 14 weeks. We aimed to improve the first-year experience by empowering their confidence to navigate success at CMU and beyond. </p>
         <span class="proj-cta">View case study</span>
       </div>
     </a>
@@ -672,7 +674,6 @@
       <a href="https://www.linkedin.com/in/janelle-tecson/" target="_blank" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
       <a href="https://www.instagram.com/ejectorcrabband/" target="_blank" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
     </div>
-    <p class="footer-credit">Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank">w3.css</a></p>
   </footer>
 
   <!-- ── Scroll-to-top ── -->
