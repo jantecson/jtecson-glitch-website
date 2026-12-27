@@ -306,6 +306,17 @@
       }
       .item.pop { animation: popIn 0.28s ease; }
 
+      /* PROXIMITY */
+      .drop-zone {
+        position: absolute; border: 2px dashed transparent; border-radius: 4px;
+        pointer-events: none; transition: border-color 0.2s, background 0.2s;
+      }
+      .drop-zone > svg { position: absolute; right: 12px; bottom: 12px; opacity: 0; transition: opacity 0.2s; }
+      .drop-zone.visible { border-color: var(--gray-400); }
+      .drop-zone.visible > svg { opacity: 0.12; }
+      .drop-zone.highlight { border-color: var(--gray-600); background: rgba(0,0,0,0.05); }
+      .drop-zone.done { border-color: var(--green); background: var(--green-soft); }
+
       /* SIMILARITY */
       .cluster-halo { position: absolute; border-radius: 50%; opacity: 0.16; pointer-events: none; }
 
@@ -1006,29 +1017,52 @@
 
     /* ═══════════════════════════════════════
        LEVEL 1 – PROXIMITY
-       Twelve identical dots. Spacing is the only thing that can group them.
+       Bring matching shapes together. Zones appear while you drag.
     ═══════════════════════════════════════ */
     function initProximity() {
-      setText('Turn these into three groups.', 'The dots are all the same. The only thing you can change is distance.');
+      setText('Bring the matching shapes together.', 'Each shape belongs with shapes that look like it.');
       setPips(3);
-      const size = portrait ? 42 : 36, link = size * 2;
+      const size = portrait ? 44 : 38, types = ['circle', 'square', 'triangle'];
+      const zw = portrait ? 144 : 210, zh = H - (portrait ? 60 : 90), gap = (W - zw * 3) / 4;
 
-      const check = () => {
-        const groups = findGroups(items, link), real = groups.filter(g => g.length >= 3);
-        groups.forEach(g => g.forEach(it =>
-          it.el.querySelector('[data-fill]').setAttribute('fill', g.length >= 3 ? '#111' : '#a8a8a8')));
-        const loose = items.length - real.flat().length;
-        lightPips([0, 1, 2].map(i => i < real.length));
-        if (real.length === 3 && !loose) {
-          win('Things placed close together read as related, even without labels, borders or color.');
-        } else if (real.length > 3) setStatus(`${real.length} groups. Make it three.`);
-        else if (real.length === 3) setStatus(loose === 1 ? '1 dot left out' : `${loose} dots left out`);
-        else setStatus('');
+      const zones = types.map((type, i) => {
+        const z = { type, x: gap + zw / 2 + i * (zw + gap), y: H / 2, el: document.createElement('div') };
+        z.el.className = 'drop-zone';
+        z.el.style.cssText = `left:${z.x - zw / 2}px;top:${z.y - zh / 2}px;width:${zw}px;height:${zh}px;`;
+        z.el.innerHTML = shapeSVG(type, 48, 48, '#111');
+        stage.appendChild(z.el);
+        return z;
+      });
+      const zoneAt = p => zones.find(z => Math.abs(p.x - z.x) <= zw / 2 && Math.abs(p.y - z.y) <= zh / 2);
+
+      const onMove = it => {
+        const over = zoneAt(it);
+        zones.forEach(z => {
+          z.el.classList.add('visible');
+          z.el.classList.toggle('highlight', z === over);
+        });
+      };
+      const onDrop = it => {
+        zones.forEach(z => z.el.classList.remove('visible', 'highlight'));
+        const z = zoneAt(it);
+        if (z && z.type !== it.type) miss(it);
+        else if (z) animate(it, 'pop');
+        // Counted fresh each time, so dragging a shape back out un-counts it
+        const done = zones.map(q => items.every(s => s.type !== q.type || zoneAt(s) === q));
+        zones.forEach((q, i) => q.el.classList.toggle('done', done[i]));
+        lightPips(done);
+        if (done.every(Boolean)) {
+          win('Things grouped close together are perceived as related, even without labels, borders or color.');
+        }
       };
 
-      scatter(Array(12).fill({ w: size, h: size }), link + 14).forEach(p =>
-        addItem({ w: size, h: size, x: p.x, y: p.y, cls: 'tap idle', label: 'Dot',
-          html: shapeSVG('circle', size, size, '#a8a8a8'), onDrop: check }));
+      const defs = shuffle(types.flatMap(t => [t, t, t, t]));
+      scatter(defs.map(() => ({ w: size, h: size })), 80, (x, y, i) => zoneAt({ x, y })?.type !== defs[i])
+        .forEach((p, i) => {
+          const it = addItem({ w: size, h: size, x: p.x, y: p.y, cls: 'tap idle', label: defs[i],
+            html: shapeSVG(defs[i], size, size, '#111'), onMove, onDrop });
+          it.type = defs[i];
+        });
       floatItems();
     }
 
