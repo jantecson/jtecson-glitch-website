@@ -123,11 +123,12 @@
       gap: 2rem;
     }
 
+    .shenanigans { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: start; }
     .timeline-item { font-size: 1rem; color: var(--black); padding-bottom: 0.5rem; }
     .timeline-date { text-align: right; color: var(--mid); font-family: var(--mono); font-size: 0.85rem; }
 
     @media (max-width: 820px) {
-      .about-hero, .skills-section, .timeline-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-hero, .skills-section, .shenanigans, .timeline-grid { grid-template-columns: 1fr; gap: 2.5rem; }
       .timeline-date { text-align: left; margin-bottom: 1.5rem; }
       .container { padding: 3rem 1.5rem; }
     }
@@ -218,7 +219,7 @@
       </div>
       
       <div class="profile-sidebar">
-        <img src="assets/images/pfptecsonsix.jpg" alt="Janelle and Scotty Dog" class="profile-img">
+        <img src="assets/images/janelle-headshot.jpg" alt="Janelle Tecson smiling, with black and red hair" class="profile-img">
         <div class="contact-links">
           <a href="assets/images/DDP_ JTecson_Resume.pdf" target="_blank">⤷ Download My Resume</a>
           <a href="https://www.linkedin.com/in/janelle-tecson/" target="_blank">⤷ Connect On LinkedIn</a>
@@ -264,6 +265,7 @@
 
     <section class="timeline-container">
       <h2 style="font-family: var(--serif); font-size: 2.5rem; margin-bottom: 3rem;">CMU Shenanigans</h2>
+      <div class="shenanigans">
       <div class="timeline-grid">
         <div class="timeline-item">Ejector Crab Drummer</div>
         <div class="timeline-date">Fall 2021 - Present</div>
@@ -279,6 +281,8 @@
 
         <div class="timeline-item">Genshin Impact Team Building StuCo Instructor</div>
         <div class="timeline-date">Fall 2022</div>
+      </div>
+      <img src="assets/images/pfptecsonsix.jpg" alt="Janelle in a graduation gown throwing a peace sign next to the Scotty dog statue in a grad cap" class="profile-img" loading="lazy">
       </div>
     </section>
   </main>
